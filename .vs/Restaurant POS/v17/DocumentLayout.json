@@ -1,0 +1,282 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\order\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\order\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\controllers\\ordercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\order\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\models\\category.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\controllers\\productcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\order\\receipt.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\order\\receipt.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\product\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\product\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\product\\details.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\viewmodel\\cartitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\viewmodel\\cartitemvm.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\product\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|d:\\\u0627\u0646\u0627\\c#2\\restaurant pos\\restaurant pos\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{404D975B-3956-4135-8847-F03519EC28D7}|Restaurant POS\\Restaurant POS.csproj|solutionrelative:restaurant pos\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 187,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\appsettings.json",
+              "RelativeDocumentMoniker": "Restaurant POS\\appsettings.json",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\appsettings.json",
+              "RelativeToolTip": "Restaurant POS\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-11-01T20:26:09.898Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Category.cs",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Models\\Category.cs",
+              "RelativeDocumentMoniker": "Restaurant POS\\Models\\Category.cs",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Models\\Category.cs",
+              "RelativeToolTip": "Restaurant POS\\Models\\Category.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-26T21:02:50.205Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Receipt.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Order\\Receipt.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Order\\Receipt.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Order\\Receipt.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Order\\Receipt.cshtml",
+              "ViewState": "AgIAAKoAAACgAgAAAAAhwN8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-25T18:44:22.201Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "CartItemVm.cs",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\ViewModel\\CartItemVm.cs",
+              "RelativeDocumentMoniker": "Restaurant POS\\ViewModel\\CartItemVm.cs",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\ViewModel\\CartItemVm.cs",
+              "RelativeToolTip": "Restaurant POS\\ViewModel\\CartItemVm.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-25T16:46:30.574Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "OrderController.cs",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Controllers\\OrderController.cs",
+              "RelativeDocumentMoniker": "Restaurant POS\\Controllers\\OrderController.cs",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Controllers\\OrderController.cs",
+              "RelativeToolTip": "Restaurant POS\\Controllers\\OrderController.cs",
+              "ViewState": "AgIAADwBAAAAAAAAAAAIwGMBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-25T10:49:41.438Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Edit.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Product\\Edit.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Edit.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Product\\Edit.cshtml",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAgwIAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-25T10:40:00.082Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Index.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Product\\Index.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Index.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Product\\Index.cshtml",
+              "ViewState": "AgIAAIwAAADgzMzMzMwmwKAAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-25T10:29:48.88Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Details.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Details.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Product\\Details.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Details.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Product\\Details.cshtml",
+              "ViewState": "AgIAAHQAAAAAvJmZmZnpv2wAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-25T10:29:22.449Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAFQAAAAAAAAAAAAAAFkAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-25T10:20:22.413Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Order\\Create.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Order\\Create.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Order\\Create.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Order\\Create.cshtml",
+              "ViewState": "AgIAAPgBAAAAAAAAAAAAACgCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-25T10:15:25.962Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Order\\Index.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Order\\Index.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Order\\Index.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Order\\Index.cshtml",
+              "ViewState": "AgIAAJEAAAAAeGZmZuYcwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-25T10:15:03.663Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Restaurant POS\\Controllers\\AccountController.cs",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Restaurant POS\\Controllers\\AccountController.cs",
+              "ViewState": "AgIAACoAAAAAlZmZmZktwD4AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-25T10:10:32.453Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Create.cshtml",
+              "RelativeDocumentMoniker": "Restaurant POS\\Views\\Product\\Create.cshtml",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Views\\Product\\Create.cshtml",
+              "RelativeToolTip": "Restaurant POS\\Views\\Product\\Create.cshtml",
+              "ViewState": "AgIAAGYAAAAANjMzMzMLwHoAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-10-24T22:03:02.323Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Program.cs",
+              "RelativeDocumentMoniker": "Restaurant POS\\Program.cs",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Program.cs",
+              "RelativeToolTip": "Restaurant POS\\Program.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAwwBIAAAA8AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-24T21:48:02.688Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Product.cs",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "Restaurant POS\\Models\\Product.cs",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Models\\Product.cs",
+              "RelativeToolTip": "Restaurant POS\\Models\\Product.cs",
+              "ViewState": "AgIAAA8AAACAmZmZmZkdwBsAAAAvAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-24T21:45:11.025Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "ProductController.cs",
+              "DocumentMoniker": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Controllers\\ProductController.cs",
+              "RelativeDocumentMoniker": "Restaurant POS\\Controllers\\ProductController.cs",
+              "ToolTip": "D:\\\u0627\u0646\u0627\\c#2\\Restaurant POS\\Restaurant POS\\Controllers\\ProductController.cs",
+              "RelativeToolTip": "Restaurant POS\\Controllers\\ProductController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAQwCoAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-24T16:11:35.983Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

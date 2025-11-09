@@ -1,0 +1,211 @@
+﻿@model IEnumerable<Restaurant_POS.Models.Product>
+
+@{
+    ViewData["Title"] = "إدارة المنتجات";
+
+}
+
+@section Styles {
+    <style>
+        .product-card {
+            height: 100%;
+            transition: all 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .no-image {
+            height: 200px;
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #64748b;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .price-badge {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .stock-high {
+            background: #10b981;
+            color: white;
+        }
+
+        .stock-low {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .stock-out {
+            background: #ef4444;
+            color: white;
+        }
+
+        .filter-bar {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-box"></i> إدارة المنتجات
+        </h2>
+        <a asp-action="Create" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus"></i> إضافة منتج جديد
+        </a>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar">
+        <form method="get" asp-action="Index">
+            <div class="row align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-bold">
+                        <i class="fas fa-filter"></i> تصفية حسب الفئة
+                    </label>
+<select name="categoryId" class="form-select" onchange="this.form.submit()" asp-items="ViewBag.CategoryList">
+    <option value="">جميع الفئات</option>
+</select>
+
+
+                </div>
+                <div class="col-md-4">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-search"></i> بحث
+                        </button>
+                        <a asp-action="Index" class="btn btn-secondary">
+                            <i class="fas fa-redo"></i> مسح الفلترة
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Products Grid -->
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card product-card">
+                        <div class="position-relative">
+                            @if (!string.IsNullOrEmpty(product.ImagePath))
+                            {
+                                <img src="@product.ImagePath" class="product-img" alt="@product.Name">
+                            }
+                            else
+                            {
+                                <div class="no-image">
+                                    <i class="fas fa-image"></i>
+                                </div>
+                            }
+                            
+                          
+                        </div>
+                        
+                        <div class="card-body">
+                            <h5 class="card-title">@product.Name</h5>
+                            <p class="text-muted small mb-2">
+                                <i class="fas fa-tag"></i> @product.Category.Name
+                            </p>
+                            
+                            @if (!string.IsNullOrEmpty(product.Description))
+                            {
+                                <p class="card-text small text-muted">
+                                    @(product.Description.Length > 60 ? product.Description.Substring(0, 60) + "..." : product.Description)
+                                </p>
+                            }
+                            
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span class="price-badge">@product.Price.ToString("N2") ج.م</span>
+                            
+                            </div>
+                            <div class="mb-2">
+    @if (product.IsActive==true) 
+    {
+        <span class="badge bg-success">نشط</span>
+    }
+    else 
+    {
+        <span class="badge bg-secondary">غير نشط</span>
+    }
+</div>
+
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@product.Id" class="btn btn-warning btn-sm flex-fill">
+                                    <i class="fas fa-edit"></i> تعديل
+                                </a>
+                                <a asp-action="Details" asp-route-id="@product.Id" class="btn btn-info btn-sm">
+                                    تفاصيل
+                                </a>
+                                <button class="btn btn-danger btn-sm" onclick="confirmDelete(@product.Id, '@product.Name')">
+                                   حذف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-box-open fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">لا توجد منتجات</h4>
+                <p class="text-muted">ابدأ بإضافة منتجات جديدة</p>
+                <a asp-action="Create" class="btn btn-primary mt-3">
+                    <i class="fas fa-plus"></i> إضافة منتج جديد
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, name) {
+            if (confirm('هل أنت متأكد من حذف المنتج "' + name + '"؟\nهذا الإجراء لا يمكن التراجع عنه.')) {
+                window.location.href = '@Url.Action("Delete")?id=' + id;
+            }
+        }
+    </script>
+}

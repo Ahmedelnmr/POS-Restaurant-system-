@@ -1,0 +1,175 @@
+﻿@model IEnumerable<Restaurant_POS.Models.Category>
+
+@{
+    ViewData["Title"] = "إدارة الفئات";
+}
+
+@section Styles {
+    <style>
+        .category-card {
+            transition: all 0.3s;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 1rem;
+        }
+
+        .product-count {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 0.9rem;
+            color: #475569;
+        }
+
+        .stats-card {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-tags"></i> إدارة الفئات
+        </h2>
+        <a asp-action="Create" class="btn btn-primary btn-lg">
+            <i class="fas fa-plus"></i> إضافة فئة جديدة
+        </a>
+    </div>
+
+    <!-- Statistics -->
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-primary">@Model.Count()</h3>
+                    <p class="text-muted mb-0">إجمالي الفئات</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-success">@Model.Count(c => c.IsActive)</h3>
+                    <p class="text-muted mb-0">الفئات النشطة</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center">
+                <div class="card-body">
+                    <h3 class="text-info">@Model.Sum(c => c.Products.Count)</h3>
+                    <p class="text-muted mb-0">إجمالي المنتجات</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Grid -->
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var category in Model)
+            {
+                <div class="col-md-6 col-lg-4 col-xl-3">
+                    <div class="card category-card">
+                        <div class="card-body text-center">
+                            <div class="category-icon">
+                                <i class="fas fa-folder"></i>
+                            </div>
+                            
+                            <h5 class="card-title mb-2">@category.Name</h5>
+                            
+                            @if (!string.IsNullOrEmpty(category.Description))
+                            {
+                                <p class="text-muted small mb-3">
+                                    @(category.Description.Length > 60 ? category.Description.Substring(0, 60) + "..." : category.Description)
+                                </p>
+                            }
+                            
+                            <div class="mb-3">
+                                <span class="product-count">
+                                    <i class="fas fa-box"></i> @category.Products.Count منتج
+                                </span>
+                            </div>
+
+                            <div class="mb-3">
+                                @if (category.IsActive)
+                                {
+                                    <span class="badge bg-success">نشط</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">غير نشط</span>
+                                }
+                            </div>
+
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@category.Id" class="btn btn-warning btn-sm flex-fill">
+                                    <i class="fas fa-edit"></i> تعديل
+                                </a>
+                                @if (category.Products.Count == 0)
+                                {
+                                    <button class="btn btn-danger btn-sm" onclick="confirmDelete(@category.Id, '@category.Name')">
+                                    حذف
+                                    </button>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-secondary btn-sm" disabled title="لا يمكن حذف فئة تحتوي على منتجات">
+                                        <i class="fas fa-lock"></i>
+                                    </button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+    else
+    {
+        <div class="card">
+            <div class="card-body text-center py-5">
+                <i class="fas fa-folder-open fa-4x text-muted mb-3"></i>
+                <h4 class="text-muted">لا توجد فئات</h4>
+                <p class="text-muted">ابدأ بإضافة فئات لتنظيم منتجاتك</p>
+                <a asp-action="Create" class="btn btn-primary mt-3">
+                    <i class="fas fa-plus"></i> إضافة فئة جديدة
+                </a>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        function confirmDelete(id, name) {
+            if (confirm('هل أنت متأكد من حذف الفئة "' + name + '"؟\nهذا الإجراء لا يمكن التراجع عنه.')) {
+                window.location.href = '@Url.Action("Delete")?id=' + id;
+            }
+        }
+    </script>
+}

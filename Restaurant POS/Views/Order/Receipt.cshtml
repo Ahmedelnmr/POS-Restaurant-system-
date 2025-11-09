@@ -1,0 +1,260 @@
+﻿@model Restaurant_POS.Models.Order
+
+@{
+    ViewData["Title"] = "فاتورة";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>فاتورة - @Model.OrderNumber</title>
+  <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            background-color: #f5f5f5;
+        }
+
+        .receipt-container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 2px dashed #333;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .receipt-header h2 {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .receipt-info {
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .receipt-info div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .receipt-items {
+            border-top: 1px dashed #333;
+            border-bottom: 2px dashed #333;
+            padding: 15px 0;
+            margin-bottom: 15px;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .item-name {
+            flex: 1;
+        }
+
+        .item-qty {
+            width: 50px;
+            text-align: center;
+        }
+
+        .item-price {
+            width: 80px;
+            text-align: left;
+        }
+
+        .receipt-totals {
+            font-size: 1rem;
+        }
+
+        .receipt-totals div {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .total-line {
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-top: 2px solid #333;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+
+        .receipt-footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px dashed #333;
+            font-size: 0.85rem;
+        }
+
+        .no-print {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        /* Thermal Printer (80mm) */
+        media print {
+            body {
+                margin: 0;
+                padding: 0;
+                background: white;
+            }
+
+            .receipt-container {
+                max-width: 80mm;
+                width: 80mm;
+                margin: 0;
+                padding: 5mm;
+                box-shadow: none;
+            }
+
+            .no-print {
+                display: none;
+            }
+
+            .receipt-header h2 {
+                font-size: 18pt;
+            }
+
+            .receipt-info, .receipt-items, .receipt-totals {
+                font-size: 12pt;
+            }
+        }
+
+        /* A4 Print */
+        page {
+            size: 80mm auto;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <h2>🍽️ مشويات المدينة</h2>
+           
+            <div style="font-size: 0.85rem; margin-top: 5px;">
+                📞 01060344051 | سوهاج الجديدة -مول تومورو 
+            </div>
+        </div>
+
+        <div class="receipt-info">
+            <div>
+                <span><strong>رقم الطلب:</strong></span>
+                <span>@Model.OrderNumber</span>
+            </div>
+            <div>
+                <span><strong>التاريخ:</strong></span>
+                <span>@Model.CreatedAt.ToString("yyyy/MM/dd")</span>
+            </div>
+            <div>
+                <span><strong>الوقت:</strong></span>
+                <span>@Model.CreatedAt.ToString("hh:mm tt")</span>
+            </div>
+        </div>
+
+        <div class="receipt-items">
+            <div class="receipt-item" style="font-weight: bold; border-bottom: 1px solid #ddd; padding-bottom: 5px; margin-bottom: 10px;">
+                <div class="item-name">الصنف</div>
+                <div class="item-qty">الكمية</div>
+                <div class="item-price">س.وحدة</div>
+                <div class="item-price">السعر</div>
+            </div>
+            @foreach (var item in Model.OrderItems)
+            {
+                <div class="receipt-item">
+                    <div class="item-name">@item.Product.Name</div>
+                    <div class="item-qty">×@item.Quantity</div>
+                    <div class="item-price">@item.Product.Price</div>
+
+                    <div class="item-price">@item.SubTotal.ToString("N2")</div>
+                </div>
+            }
+        </div>
+
+        <div class="receipt-totals">
+            <div>
+                <span>المجموع الفرعي:</span>
+                <span>@Model.SubTotal.ToString("N2") ج.م</span>
+            </div>
+            @if (Model.Tax > 0)
+            {
+                <div style="color: green;">
+                    <span>الضريبة:</span>
+                    <span>+@Model.Tax.ToString("N2") ج.م</span>
+                </div>
+            }
+            @if (Model.Discount > 0)
+            {
+                <div style="color: red;">
+                    <span>الخصم:</span>
+                    <span>-@Model.Discount.ToString("N2") ج.م</span>
+                </div>
+            }
+            <div class="total-line">
+                <span>الإجمالي النهائي:</span>
+                <span>@Model.TotalAmount.ToString("N2") ج.م</span>
+            </div>
+        </div>
+
+        <div class="receipt-footer">
+            <div style="font-weight: bold; margin-bottom: 10px;">
+                شكراً لزيارتكم 🙏
+            </div>
+            <div style="font-size: 0.75rem;">
+                نتمنى أن نراكم قريباً
+            </div>
+          
+        </div>
+    </div>
+
+    <div class="no-print">
+        <button class="btn btn-primary btn-lg" onclick="window.print()">
+            <i class="fas fa-print"></i> طباعة
+        </button>
+        <a href="@Url.Action("Create", "Order")" class="btn btn-secondary btn-lg">
+            <i class="fas fa-arrow-right"></i> عودة للكاشير
+        </a>
+        <a href="@Url.Action("Index", "Order")" class="btn btn-info btn-lg">
+            <i class="fas fa-list"></i> قائمة الطلبات
+        </a>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></script>
+    <script>
+        // طباعة تلقائية عند تحميل الصفحة
+        window.onload = function() {
+            // انتظار تحميل كامل للصفحة
+            setTimeout(function() {
+                window.print();
+                
+                // تحديث حالة الطباعة
+                fetch('@Url.Action("MarkPrinted", "Order")', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ id: @Model.Id })
+                });
+            }, 500);
+        };
+    </script>
+</body>
+</html>

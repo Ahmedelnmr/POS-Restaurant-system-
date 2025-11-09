@@ -1,0 +1,6 @@
+D:\انا\c#2\Restaurant POS\publish\appsettings.Development.json
+D:\انا\c#2\Restaurant POS\publish\appsettings.json
+D:\انا\c#2\Restaurant POS\publish\Restaurant POS.pdb
+D:\انا\c#2\Restaurant POS\publish\aspnetcorev2_inprocess.dll
+D:\انا\c#2\Restaurant POS\publish\Microsoft.Data.SqlClient.SNI.dll
+D:\انا\c#2\Restaurant POS\publish\Restaurant POS.exe

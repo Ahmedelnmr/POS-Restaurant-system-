@@ -1,0 +1,553 @@
+﻿@using Restaurant_POS.Models;
+@using Restaurant_POS.ViewModel;
+
+@model IEnumerable<Product>
+
+@{
+    ViewData["Title"] = "الكاشير";
+    var cart = ViewBag.Cart as List<CartItemVm>;
+    var cartTotal = ViewBag.CartTotal ?? 0m;
+    var categories = ViewBag.Categories as List<Category>;
+}
+
+@section Styles {
+    <style>
+        .pos-container {
+            height: calc(100vh - 120px);
+            overflow: hidden;
+        }
+
+        .products-section {
+            height: 100%;
+            overflow-y: auto;
+            padding: 1.5rem;
+            background-color: #f8fafc;
+        }
+
+        .cart-section {
+            height: 100%;
+            background: white;
+            border-right: 2px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: white;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border-color: #2563eb;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .product-info {
+            padding: 1rem;
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1e293b;
+            margin-bottom: 0.5rem;
+            min-height: 2.5rem;
+        }
+
+        .product-price {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .btn-add-to-cart {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn-add-to-cart:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            color: white;
+        }
+
+        .cart-header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 1.5rem;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+
+        .cart-item {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cart-item-image {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .cart-summary {
+            border-top: 2px solid #e2e8f0;
+            padding: 1.5rem;
+            background: #f8fafc;
+        }
+
+        .btn-place-order {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-place-order:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+            color: white;
+        }
+
+        .btn-place-order:disabled {
+            background: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .category-filter {
+            background: white;
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .category-btn {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 16px;
+            margin: 0.25rem;
+            background: white;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .category-btn:hover, .category-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .size-btn {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            color: white;
+            border: none;
+            font-size: 0.95rem;
+            padding: 10px 20px;
+        }
+
+        .size-btn:hover, .size-btn.active {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+            color: white;
+            border-color: #dc2626;
+            transform: scale(1.05);
+        }
+
+        .qty-input {
+            width: 70px;
+            text-align: center;
+            border: 2px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 4px;
+        }
+
+        .stock-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #10b981;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .stock-badge.low {
+            background: #f59e0b;
+        }
+
+        .stock-badge.out {
+            background: #ef4444;
+        }
+    </style>
+}
+
+<div class="row pos-container g-0">
+    <!-- Products Section (Left) -->
+    <div class="col-md-8 products-section">
+        <div class="category-filter">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <div class="input-group">
+                        <input type="text" id="searchInput" class="form-control" placeholder="بحث عن منتج..." value="@ViewBag.SearchTerm">
+                        <button class="btn btn-primary" onclick="searchProducts()">
+                            Search
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="d-flex flex-wrap justify-content-end">
+                        <button class="category-btn @(ViewBag.SelectedCategoryId == null ? "active" : "")" onclick="filterByCategory(null)">
+                            <i class="fas fa-th"></i> الكل
+                        </button>
+                        @foreach (var category in categories)
+                        {
+                            <button class="category-btn @(ViewBag.SelectedCategoryId == category.Id ? "active" : "")" 
+                                    onclick="filterByCategory(@category.Id)">
+                                @category.Name
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <!-- أزرار الحجم (تظهر فقط للبيتزا والسندوتشات) -->
+            @if (ViewBag.SelectedCategoryId != null)
+            {
+                var selectedCategory = categories.FirstOrDefault(c => c.Id == ViewBag.SelectedCategoryId);
+                if (selectedCategory != null)
+                {
+                    var categoryName = selectedCategory.Name;
+                    var showSizeButtons = categoryName.Contains("بيتزا") || categoryName.Contains("بيتزة") || 
+                                        categoryName.Contains("سندوتش") || categoryName.Contains("ساندوتش");
+                    
+                    if (showSizeButtons)
+                    {
+                        <div class="row mt-3">
+                            <div class="col-12">
+                                <div class="d-flex flex-wrap justify-content-center gap-2">
+                                    @if (categoryName.Contains("بيتزا") || categoryName.Contains("بيتزة"))
+                                    {
+                                        <button class="category-btn size-btn @(ViewBag.SizeFilter == null ? "active" : "")" 
+                                                onclick="filterBySize(null)">
+                                            <i class="fas fa-list"></i> الكل
+                                        </button>
+                                        <button class="category-btn size-btn @(ViewBag.SizeFilter == "وسط" ? "active" : "")" 
+                                                onclick="filterBySize('وسط')">
+                                            <i class="fas fa-pizza-slice"></i> وسط
+                                        </button>
+                                        <button class="category-btn size-btn @(ViewBag.SizeFilter == "كبير" ? "active" : "")" 
+                                                onclick="filterBySize('كبير')">
+                                            <i class="fas fa-pizza-slice"></i> كبير
+                                        </button>
+                                    }
+                                    else if (categoryName.Contains("سندوتش") || categoryName.Contains("ساندوتش"))
+                                    {
+                                        <button class="category-btn size-btn @(ViewBag.SizeFilter == null ? "active" : "")" 
+                                                onclick="filterBySize(null)">
+                                            <i class="fas fa-list"></i> الكل
+                                        </button>
+                                        <button class="category-btn size-btn @(ViewBag.SizeFilter == "فرنساوي" ? "active" : "")" 
+                                                onclick="filterBySize('فرنساوي')">
+                                            <i class="fas fa-bread-slice"></i> فرنساوي
+                                        </button>
+                                        <button class="category-btn size-btn @(ViewBag.SizeFilter == "سوري" ? "active" : "")" 
+                                                onclick="filterBySize('سوري')">
+                                            <i class="fas fa-bread-slice"></i> سوري
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+        </div>
+
+        <div class="row g-3" id="productsGrid">
+            @foreach (var product in Model)
+            {
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="product-card" onclick="addToCart(@product.Id)">
+                        <div class="position-relative">
+                            @if (!string.IsNullOrEmpty(product.ImagePath))
+                            {
+                                <img src="@product.ImagePath" class="product-image" alt="@product.Name">
+                            }
+                            else
+                            {
+                                <img src="/images/no-image.png" class="product-image" alt="لا توجد صورة">
+                            }
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">@product.Name</div>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="product-price">@product.Price.ToString("N2") ج.م</span>
+                                <button class="btn btn-add-to-cart btn-sm" onclick="event.stopPropagation(); addToCart(@product.Id)">
+                                    <i class="fas fa-plus"></i> إضافة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center mt-5">
+                <i class="fas fa-box-open fa-4x text-muted mb-3"></i>
+                <p class="text-muted fs-5">لا توجد منتجات</p>
+            </div>
+        }
+    </div>
+
+    <!-- Cart Section (Right) -->
+    <div class="col-md-4 cart-section">
+        <div class="cart-header">
+            <h4 class="mb-0">
+                <i class="fas fa-shopping-cart"></i> السلة
+                <span class="badge bg-light text-dark" id="cartCount">@(cart?.Count ?? 0)</span>
+            </h4>
+        </div>
+
+        <div class="cart-items" id="cartItems">
+            @if (cart != null && cart.Any())
+            {
+                foreach (var item in cart)
+                {
+                    <div class="cart-item" id="cart-item-@item.ProductId">
+                        @if (!string.IsNullOrEmpty(item.ImagePath))
+                        {
+                            <img src="@item.ImagePath" class="cart-item-image" alt="@item.ProductName">
+                        }
+                        <div class="flex-grow-1">
+                            <div class="fw-bold">@item.ProductName</div>
+                            <div class="text-muted small">@item.UnitPrice.ToString("N2") ج.م</div>
+                            <div class="mt-2">
+                                <div class="input-group input-group-sm" style="width: 120px;">
+                                    <button class="btn btn-outline-secondary" onclick="updateQuantity(@item.ProductId, -1)">
+                                        -
+                                    </button>
+                                    <input type="number" class="qty-input" value="@item.Quantity" 
+                                           id="qty-@item.ProductId" min="1" 
+                                           onchange="updateQuantityDirect(@item.ProductId, this.value)">
+                                    <button class="btn btn-outline-secondary" onclick="updateQuantity(@item.ProductId, 1)">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="text-end">
+                            <div class="fw-bold text-primary" id="subtotal-@item.ProductId">
+                                @item.SubTotal.ToString("N2") ج.م
+                            </div>
+                            <button class="btn btn-sm btn-danger mt-2" onclick="removeFromCart(@item.ProductId)">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="text-center mt-5 text-muted">
+                    <i class="fas fa-shopping-cart fa-3x mb-3"></i>
+                    <p>السلة فارغة</p>
+                </div>
+            }
+        </div>
+
+        <div class="cart-summary">
+            <form method="post" asp-action="PlaceOrder" id="orderForm">
+                <div class="d-flex justify-content-between mb-3 pt-3 border-top">
+                    <span class="fs-5 fw-bold">الإجمالي:</span>
+                    <span class="fs-4 fw-bold text-primary" id="totalAmount">@cartTotal.ToString("N2") ج.م</span>
+                </div>
+
+                <button type="submit" class="btn btn-place-order mb-2" 
+                        @(cart == null || !cart.Any() ? "disabled" : "")>
+                    <i class="fas fa-check-circle"></i> إتمام الطلب
+                </button>
+                <button type="button" class="btn btn-outline-danger w-100" 
+                        onclick="clearCart()" @(cart == null || !cart.Any() ? "disabled" : "")>
+                    <i class="fas fa-trash"></i> مسح السلة
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // إضافة منتج للسلة
+        function addToCart(productId, quantity = 1) {
+            $.ajax({
+                url: '@Url.Action("AddToCart", "Order")',
+                type: 'POST',
+                data: { productId: productId, quantity: quantity },
+                success: function(response) {
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            });
+        }
+
+        // تحديث الكمية
+        function updateQuantity(productId, change) {
+            const input = document.getElementById('qty-' + productId);
+            let newQty = parseInt(input.value) + change;
+            if (newQty < 1) newQty = 1;
+            updateQuantityDirect(productId, newQty);
+        }
+
+        function updateQuantityDirect(productId, quantity) {
+            $.ajax({
+                url: '@Url.Action("UpdateCartItem", "Order")',
+                type: 'POST',
+                data: { productId: productId, quantity: quantity },
+                success: function(response) {
+                    if (response.success) {
+                        document.getElementById('qty-' + productId).value = quantity;
+                        document.getElementById('subtotal-' + productId).textContent =
+                            parseFloat(response.itemSubTotal).toFixed(2) + ' ج.م';
+                        document.getElementById('totalAmount').textContent =
+                            parseFloat(response.cartTotal).toFixed(2) + ' ج.م';
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            });
+        }
+
+        // حذف من السلة
+        function removeFromCart(productId) {
+            if (confirm('هل تريد حذف هذا المنتج من السلة؟')) {
+                $.ajax({
+                    url: '@Url.Action("RemoveFromCart", "Order")',
+                    type: 'POST',
+                    data: { productId: productId },
+                    success: function(response) {
+                        if (response.success) {
+                            location.reload();
+                        }
+                    }
+                });
+            }
+        }
+
+        // مسح السلة
+        function clearCart() {
+            if (confirm('هل تريد مسح جميع المنتجات من السلة؟')) {
+                window.location.href = '@Url.Action("ClearCart", "Order")';
+            }
+        }
+
+        // فلترة حسب الفئة
+        function filterByCategory(categoryId) {
+            let url = '@Url.Action("Create", "Order")';
+            if (categoryId) {
+                url += '?categoryId=' + categoryId;
+            }
+            
+            const searchTerm = '@ViewBag.SearchTerm';
+            if (searchTerm) {
+                url += (categoryId ? '&' : '?') + 'searchTerm=' + encodeURIComponent(searchTerm);
+            }
+            
+            window.location.href = url;
+        }
+
+        // فلترة حسب الحجم
+        function filterBySize(sizeFilter) {
+            const categoryId = @(ViewBag.SelectedCategoryId ?? "null");
+            let url = '@Url.Action("Create", "Order")?categoryId=' + categoryId;
+            
+            if (sizeFilter) {
+                url += '&sizeFilter=' + encodeURIComponent(sizeFilter);
+            }
+            
+            const searchTerm = '@ViewBag.SearchTerm';
+            if (searchTerm) {
+                url += '&searchTerm=' + encodeURIComponent(searchTerm);
+            }
+            
+            window.location.href = url;
+        }
+
+        // بحث عن منتجات
+        function searchProducts() {
+            const searchTerm = document.getElementById('searchInput').value;
+            let url = '@Url.Action("Create", "Order")?searchTerm=' + encodeURIComponent(searchTerm);
+            
+            const categoryId = @(ViewBag.SelectedCategoryId ?? "null");
+            if (categoryId) {
+                url += '&categoryId=' + categoryId;
+            }
+            
+            const sizeFilter = '@ViewBag.SizeFilter';
+            if (sizeFilter) {
+                url += '&sizeFilter=' + encodeURIComponent(sizeFilter);
+            }
+            
+            window.location.href = url;
+        }
+
+        // Enter للبحث
+        document.getElementById('searchInput')?.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchProducts();
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Ctrl+P للطباعة
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                const hasItems = @(cart?.Any() ?? false ? "true" : "false");
+                if (hasItems) {
+                    document.getElementById('orderForm').submit();
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,394 @@
+﻿@{
+    ViewData["Title"] = "التقارير والإحصائيات";
+}
+
+@section Styles {
+    <style>
+        .report-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .stat-card.success {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        }
+
+        .stat-card.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .stat-card.info {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .period-btn {
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 20px;
+            margin: 0.25rem;
+            background: white;
+            color: #475569;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .period-btn:hover, .period-btn.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 2rem;
+        }
+
+        .top-products-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .top-product-item {
+            background: #f8fafc;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .product-rank {
+            background: #2563eb;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>
+            <i class="fas fa-chart-bar"></i> التقارير والإحصائيات
+        </h2>
+    </div>
+
+    <!-- Period Selection -->
+    <div class="report-card">
+        <h5 class="mb-3">
+            <i class="fas fa-calendar"></i> اختر الفترة الزمنية
+        </h5>
+        <form method="post" asp-action="Generate" id="reportForm">
+            <div class="row align-items-end">
+                <div class="col-md-8">
+                    <div class="d-flex flex-wrap">
+                        <button type="button" class="period-btn" onclick="setPeriod('today')">
+                            <i class="fas fa-calendar-day"></i> اليوم
+                        </button>
+                        <button type="button" class="period-btn" onclick="setPeriod('week')">
+                            <i class="fas fa-calendar-week"></i> هذا الأسبوع
+                        </button>
+                        <button type="button" class="period-btn" onclick="setPeriod('month')">
+                            <i class="fas fa-calendar-alt"></i> هذا الشهر
+                        </button>
+                        <button type="button" class="period-btn active" onclick="setPeriod('custom')">
+                            <i class="fas fa-calendar"></i> فترة مخصصة
+                        </button>
+                    </div>
+                    <div class="row g-3 mt-2" id="customDateRange">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">من تاريخ</label>
+                            <input type="date" name="from" id="fromDate" class="form-control" 
+                                   value="@(ViewBag.FromDate ?? DateTime.Today.AddMonths(-1).ToString("yyyy-MM-dd"))">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">إلى تاريخ</label>
+                            <input type="date" name="to" id="toDate" class="form-control" 
+                                   value="@(ViewBag.ToDate ?? DateTime.Today.ToString("yyyy-MM-dd"))">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <input type="hidden" name="period" id="periodInput" value="custom">
+                    <button type="submit" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-chart-line"></i> إنشاء التقرير
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    @if (ViewBag.TotalSales != null)
+    {
+        <!-- Statistics Cards -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card success">
+                    <div class="stat-value">@ViewBag.TotalSales.ToString("N2")</div>
+                    <div class="stat-label">
+                        <i class="fas fa-dollar-sign"></i> إجمالي المبيعات (ج.م)
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-value">@ViewBag.TotalOrders</div>
+                    <div class="stat-label">
+                        <i class="fas fa-shopping-cart"></i> عدد الطلبات
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card warning">
+                    <div class="stat-value">@ViewBag.TotalItems</div>
+                    <div class="stat-label">
+                        <i class="fas fa-box"></i> إجمالي الأصناف المباعة
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card info">
+                    <div class="stat-value">@ViewBag.AverageOrderValue.ToString("N2")</div>
+                    <div class="stat-label">
+                        <i class="fas fa-chart-line"></i> متوسط قيمة الطلب (ج.م)
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Top Products -->
+            <div class="col-md-6">
+                <div class="report-card">
+                    <h5 class="mb-4">
+                        <i class="fas fa-trophy text-warning"></i> أكثر المنتجات مبيعاً
+                    </h5>
+                    @if (ViewBag.TopProducts != null && ViewBag.TopProducts.Count > 0)
+                    {
+                        <ul class="top-products-list">
+                            @{
+                                int rank = 1;
+                            }
+                            @foreach (var product in ViewBag.TopProducts)
+                            {
+                                <li class="top-product-item">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="product-rank">@rank</div>
+                                        <div>
+                                            <div class="fw-bold">@product.ProductName</div>
+                                            <small class="text-muted">الكمية: @product.TotalQuantity</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-success">@product.TotalSales.ToString("N2") ج.م</div>
+                                    </div>
+                                </li>
+                                rank++;
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center py-5">لا توجد بيانات</p>
+                    }
+                </div>
+            </div>
+
+            <!-- Top Categories -->
+            <div class="col-md-6">
+                <div class="report-card">
+                    <h5 class="mb-4">
+                        <i class="fas fa-tags text-info"></i> أكثر الفئات مبيعاً
+                    </h5>
+                    @if (ViewBag.TopCategories != null && ViewBag.TopCategories.Count > 0)
+                    {
+                        <ul class="top-products-list">
+                            @{
+                                int catRank = 1;
+                            }
+                            @foreach (var category in ViewBag.TopCategories)
+                            {
+                                <li class="top-product-item">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="product-rank" style="background: #3b82f6;">@catRank</div>
+                                        <div>
+                                            <div class="fw-bold">@category.CategoryName</div>
+                                            <small class="text-muted">الكمية: @category.TotalQuantity</small>
+                                        </div>
+                                    </div>
+                                    <div class="text-end">
+                                        <div class="fw-bold text-success">@category.TotalSales.ToString("N2") ج.م</div>
+                                    </div>
+                                </li>
+                                catRank++;
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted text-center py-5">لا توجد بيانات</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Sales Chart -->
+        @if (ViewBag.DailySales != null && ViewBag.DailySales.Count > 0)
+        {
+            <div class="report-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-area text-primary"></i> المبيعات اليومية
+                    </h5>
+                    <a href="@Url.Action("ExportCsv", "Report", new { from = ViewBag.FromDate, to = ViewBag.ToDate })" 
+                       class="btn btn-success">
+                        <i class="fas fa-file-excel"></i> تصدير CSV
+                    </a>
+                </div>
+                <canvas id="salesChart"></canvas>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="report-card text-center py-5">
+            <i class="fas fa-chart-pie fa-4x text-muted mb-3"></i>
+            <h4 class="text-muted">اختر فترة زمنية لعرض التقرير</h4>
+            <p class="text-muted">قم باختيار الفترة المطلوبة واضغط على "إنشاء التقرير"</p>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @if (ViewBag.DailySales != null && ViewBag.DailySales.Count > 0)
+    {
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            // رسم المخطط
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            const dailySales = @Html.Raw(Json.Serialize(ViewBag.DailySales));
+            
+            const labels = dailySales.map(d => new Date(d.date).toLocaleDateString('ar-EG'));
+            const data = dailySales.map(d => d.totalSales);
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'المبيعات اليومية (ج.م)',
+                        data: data,
+                        borderColor: 'rgb(37, 99, 235)',
+                        backgroundColor: 'rgba(37, 99, 235, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': ' + context.parsed.y.toFixed(2) + ' ج.م';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toFixed(0) + ' ج.م';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        </script>
+    }
+    
+    <script>
+        function setPeriod(period) {
+            document.getElementById('periodInput').value = period;
+            
+            // تحديث الأزرار
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // إخفاء/إظهار حقول التاريخ المخصص
+            const customRange = document.getElementById('customDateRange');
+            if (period === 'custom') {
+                customRange.style.display = 'block';
+            } else {
+                customRange.style.display = 'none';
+                
+                // تعيين التواريخ تلقائياً
+                const today = new Date();
+                let fromDate, toDate;
+                
+                if (period === 'today') {
+                    fromDate = toDate = today.toISOString().split('T')[0];
+                } else if (period === 'week') {
+                    const weekStart = new Date(today);
+                    weekStart.setDate(today.getDate() - today.getDay());
+                    fromDate = weekStart.toISOString().split('T')[0];
+                    toDate = today.toISOString().split('T')[0];
+                } else if (period === 'month') {
+                    fromDate = new Date(today.getFullYear(), today.getMonth(), 1).toISOString().split('T')[0];
+                    toDate = today.toISOString().split('T')[0];
+                }
+                
+                document.getElementById('fromDate').value = fromDate;
+                document.getElementById('toDate').value = toDate;
+                
+                // إرسال النموذج تلقائياً
+                document.getElementById('reportForm').submit();
+            }
+        }
+    </script>
+}
