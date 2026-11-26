@@ -4,10 +4,10 @@ A point-of-sale web app for a restaurant. Staff sign in, build orders from a pro
 
 ## Features
 
-- **Authentication** with session-based login.
-- **Categories and products** management.
-- **Orders**: cart, order items, checkout.
-- **Reports** on sales.
+- Authentication with session-based login.
+- Categories and products management.
+- Orders: cart, order items, checkout.
+- Reports on sales.
 - SQL Server database through EF Core migrations.
 
 ## Tech stack
@@ -39,7 +39,3 @@ cd POS-Restaurant-system-
 dotnet ef database update --project "Restaurant POS"
 dotnet run --project "Restaurant POS"
 ```
-
-## Author
-
-Ahmed Elnmr, https://github.com/Ahmedelnmr
